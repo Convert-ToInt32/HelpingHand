@@ -1,127 +1,95 @@
 # HelpingHand
 
-An online lending mobile app and pc admin dashboard.
+Online lending: mobile app (Android), admin dashboard (PC), and .NET API with PostgreSQL.
 
-## What's inside?
+## Repo structure
 
-This Turborepo includes the following packages/apps:
+| Path | Stack | Purpose |
+|------|--------|--------|
+| `apps/admin-dashboard` | Next.js | Admin dashboard (PC) |
+| `apps/mobile` | React Native | Android app |
+| `apps/api` | .NET 9 | REST API backend |
+| `apps/docs` | Next.js | Docs (optional) |
+| `packages/ui` | React | Shared UI (admin/docs) |
 
-### Apps and Packages
+## Environment / config by app
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### 1. .NET API (`apps/api`)
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+Uses **appsettings by environment** (like you’re used to):
 
-### Utilities
+- `appsettings.json` – base
+- `appsettings.Development.json` – local dev + dev DB
+- `appsettings.Staging.json` – staging DB & CORS
+- `appsettings.Production.json` – production DB & CORS
 
-This Turborepo has some additional tools already setup for you:
+Set the environment with `ASPNETCORE_ENVIRONMENT` (e.g. `Development`, `Staging`, `Production`). The matching appsettings file is loaded automatically.
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+### 2. Next.js Admin dashboard (`apps/admin-dashboard`)
 
-### Build
+Uses **env files** (similar idea to appsettings, but file per “environment”):
 
-To build all apps and packages, run the following command:
+- `.env.development` – loaded when `NODE_ENV=development` (default for `npm run dev`)
+- `.env.staging` – use for staging build/run (see below)
+- `.env.production` – used for `next build` / `next start` when `NODE_ENV=production`
+- `.env.example` – list of variables (no secrets)
 
-```
-cd my-turborepo
+**Scripts:**
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build
+- `npm run dev` – dev, uses `.env.development`
+- `npm run dev:staging` – dev with staging API URL (loads `.env.staging`)
+- `npm run build` – production build (uses `.env.production`)
+- `npm run build:staging` – staging build (uses `.env.staging`)
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build
-yarn dlx turbo build
-pnpm exec turbo build
-```
+Secrets: put them in `.env.local` (gitignored); they override the env files above.
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### 3. React Native (`apps/mobile`)
 
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo build --filter=docs
+Uses **env files** plus **react-native-config** (one file per “environment”):
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo build --filter=docs
-yarn exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+- `.env.dev` – local dev
+- `.env.staging` – staging
+- `.env.prod` – production
 
-### Develop
+You choose the file at **build/run time** with `ENVFILE`:
 
-To develop all apps and packages, run the following command:
+- Dev: `ENVFILE=.env.dev npx react-native run-android`
+- Staging: `ENVFILE=.env.staging npx react-native run-android`
+- Prod: `ENVFILE=.env.prod npx react-native run-android`
 
-```
-cd my-turborepo
+See `apps/mobile/README.md` for setup (react-native-config, Gradle, etc.).
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev
+## Database (PostgreSQL)
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev
-yarn exec turbo dev
-pnpm exec turbo dev
-```
+No DB is created yet. With PostgreSQL installed and running:
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo dev --filter=web
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo dev --filter=web
-yarn exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+```bash
+psql -U postgres -c "CREATE DATABASE \"HelpingHand_Dev\";"
 ```
 
-### Remote Caching
+Then run the API from `apps/api` and, when you add entities, use EF Core migrations (see `apps/api/README.md`).
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+## Quick start
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+1. **API (from repo root):**
+   ```bash
+   cd apps/api
+   dotnet run
+   ```
+   Uses `Development` and `appsettings.Development.json` by default.
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+2. **Admin dashboard:**
+   ```bash
+   npm install
+   npm run dev --workspace=admin-dashboard
+   ```
+   Uses `.env.development` (points to `https://localhost:7001`).
 
-```
-cd my-turborepo
+3. **Mobile:**  
+   See `apps/mobile/README.md` to scaffold the React Native app and wire up the env files.
 
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo login
+## Useful links
 
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo login
-yarn exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-```
-# With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended)
-turbo link
-
-# Without [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation), use your package manager
-npx turbo link
-yarn exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- [Turborepo](https://turborepo.dev) (builds/tasks for Node apps)
+- [Next.js env vars](https://nextjs.org/docs/app/building-your-application/configuring/environment-variables)
+- [react-native-config](https://github.com/luggit/react-native-config)
