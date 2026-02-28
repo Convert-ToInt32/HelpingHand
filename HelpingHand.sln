@@ -1,0 +1,42 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "apps", "apps", "{1787FE1D-075E-9E68-7218-25F1BD1BBEAB}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "database", "database", "{F705D443-EAB5-B768-10AC-B11C88742C98}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelpingHand.Db", "apps\database\HelpingHand.Db.csproj", "{13FA3BE4-1E3F-A186-77A1-150ABC99B57E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "api", "api", "{BC2D172B-13BC-136C-CDB1-4B1A687208C4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelpingHand.Api", "apps\api\HelpingHand.Api.csproj", "{5B4628A9-2C3B-2F4E-D005-D50856B5F42D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{13FA3BE4-1E3F-A186-77A1-150ABC99B57E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13FA3BE4-1E3F-A186-77A1-150ABC99B57E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13FA3BE4-1E3F-A186-77A1-150ABC99B57E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13FA3BE4-1E3F-A186-77A1-150ABC99B57E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B4628A9-2C3B-2F4E-D005-D50856B5F42D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B4628A9-2C3B-2F4E-D005-D50856B5F42D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B4628A9-2C3B-2F4E-D005-D50856B5F42D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B4628A9-2C3B-2F4E-D005-D50856B5F42D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F705D443-EAB5-B768-10AC-B11C88742C98} = {1787FE1D-075E-9E68-7218-25F1BD1BBEAB}
+		{13FA3BE4-1E3F-A186-77A1-150ABC99B57E} = {F705D443-EAB5-B768-10AC-B11C88742C98}
+		{BC2D172B-13BC-136C-CDB1-4B1A687208C4} = {1787FE1D-075E-9E68-7218-25F1BD1BBEAB}
+		{5B4628A9-2C3B-2F4E-D005-D50856B5F42D} = {BC2D172B-13BC-136C-CDB1-4B1A687208C4}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4292AA31-1262-48BE-B5DB-0A67419072F9}
+	EndGlobalSection
+EndGlobal

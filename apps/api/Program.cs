@@ -7,8 +7,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // PostgreSQL (connection string from appsettings per environment)
-builder.Services.AddDbContext<HelpingHand.Api.Data.AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<HelpingHand.Db.AppDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        b => b.MigrationsAssembly("HelpingHand.Db")));
 
 // CORS (origins from appsettings per environment)
 var corsOrigins = builder.Configuration.GetSection("Api:CorsOrigins").Get<string[]>() ?? Array.Empty<string>();
