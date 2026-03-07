@@ -37,6 +37,9 @@ obj/
 project.lock.json
 project.fragment.lock.json
 artifacts/
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
 
 # React Native
 *.orig.*
